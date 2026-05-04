@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnCraft — สื่อการสอน & Canva Templates</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --ink: #1A1612;
+    --ink-light: #3D3530;
+    --muted: #8C7E74;
+    --accent: #C8522A;
+    --accent-light: #F0E8E0;
+    --gold: #C9A84C;
+    --gold-light: #F7F0DC;
+    --purple: #5B4B8A;
+    --purple-light: #EEE9F6;
+    --teal: #2A7B6F;
+    --teal-light: #E3F4F1;
+    --border: rgba(26,22,18,0.1);
+    --shadow: 0 2px 20px rgba(26,22,18,0.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--ink); letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo .dot { width:6px; height:6px; border-radius:50%; background: var(--accent); display:inline-block; }
+  .nav-links { display:flex; gap:32px; }
+  .nav-links a {
+    font-size: 14px; color: var(--muted); text-decoration: none;
+    font-weight: 400; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-actions { display:flex; gap:12px; align-items:center; }
+  .btn-ghost {
+    font-size: 13px; padding: 8px 18px;
+    border: 1px solid var(--border); border-radius: 4px;
+    background: transparent; color: var(--ink-light);
+    cursor: pointer; font-family: 'Sarabun', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: var(--warm-white); }
+  .btn-primary {
+    font-size: 13px; padding: 8px 20px;
+    border: none; border-radius: 4px;
+    background: var(--accent); color: white;
+    cursor: pointer; font-family: 'Sarabun', sans-serif;
+    font-weight: 500; letter-spacing: 0.3px;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #b04520; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 48px 48px;
+    gap: 64px;
+    background: var(--warm-white);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute;
+    width:600px; height:600px; border-radius:50%;
+    background: radial-gradient(circle, rgba(200,82,42,0.06) 0%, transparent 70%);
+    top:-100px; right:-100px; pointer-events:none;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow span {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+  }
+  .hero-eyebrow::before {
+    content:''; display:block; width:32px; height:1px; background:var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px,4vw,52px);
+    line-height: 1.2; font-weight: 500;
+    color: var(--ink); margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 16px; color: var(--muted);
+    line-height: 1.8; margin-bottom: 36px; max-width: 440px;
+  }
+  .hero-cta { display:flex; gap:14px; align-items:center; margin-bottom:48px; }
+  .cta-main {
+    padding: 14px 32px; border-radius: 4px;
+    background: var(--ink); color: white;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px; font-weight: 500;
+    border: none; cursor: pointer;
+    transition: all 0.2s; letter-spacing: 0.3px;
+  }
+  .cta-main:hover { background: var(--accent); }
+  .cta-link {
+    font-size: 14px; color: var(--muted);
+    text-decoration: none; display:flex; align-items:center; gap:6px;
+  }
+  .cta-link:hover { color: var(--ink); }
+  .hero-stats { display:flex; gap:36px; }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 500; color: var(--ink);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top:2px; }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative; display:flex; flex-direction:column; gap:16px;
+  }
+  .hero-card {
+    background: white; border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+  }
+  .hero-card:hover { transform: translateY(-3px); }
+  .hero-card-label {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .hero-card-title { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .hero-card-sub { font-size: 13px; color: var(--muted); }
+  .hero-card-row { display:flex; justify-content:space-between; align-items:center; }
+  .price-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--accent); font-weight: 500;
+  }
+  .pill {
+    font-size: 11px; padding: 4px 12px; border-radius: 99px;
+    font-weight: 500;
+  }
+  .pill-purple { background: var(--purple-light); color: var(--purple); }
+  .pill-teal { background: var(--teal-light); color: var(--teal); }
+  .pill-gold { background: var(--gold-light); color: #8a6a1c; }
+  .pill-accent { background: #FDEEE8; color: var(--accent); }
+  .float-badge {
+    position:absolute; top:-16px; right:24px;
+    background: var(--gold); color: white;
+    font-size: 12px; padding: 8px 16px; border-radius: 4px;
+    font-weight: 500; box-shadow: 0 4px 12px rgba(201,168,76,0.3);
+  }
+
+  /* SECTION COMMON */
+  section { padding: 80px 48px; }
+  .section-header { margin-bottom: 48px; }
+  .section-tag {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-tag::before { content:''; width:24px; height:1px; background:var(--accent); display:block; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px,3vw,38px); font-weight: 500; color: var(--ink);
+  }
+  .section-desc { font-size: 15px; color: var(--muted); margin-top:10px; }
+
+  /* PRODUCTS */
+  .products-section { background: var(--cream); }
+  .filter-bar { display:flex; gap:8px; margin-bottom: 36px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 18px; border-radius: 99px;
+    border: 1px solid var(--border); background: transparent;
+    font-size: 13px; color: var(--muted); cursor: pointer;
+    font-family: 'Sarabun', sans-serif; transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--ink); color: white; border-color: var(--ink);
+  }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .product-card {
+    background: white; border-radius: 12px;
+    border: 1px solid var(--border); overflow: hidden;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,22,18,0.12); }
+  .product-thumb {
+    height: 180px; display:flex; align-items:center; justify-content:center;
+    position: relative; font-size: 48px;
+  }
+  .thumb-1 { background: linear-gradient(135deg, #EEE9F6, #DDD5F0); }
+  .thumb-2 { background: linear-gradient(135deg, #E3F4F1, #C8EDE7); }
+  .thumb-3 { background: linear-gradient(135deg, #F7F0DC, #EEE2B8); }
+  .thumb-4 { background: linear-gradient(135deg, #FDEEE8, #F9D5C2); }
+  .thumb-5 { background: linear-gradient(135deg, #E8EEF7, #C8D8EF); }
+  .thumb-6 { background: linear-gradient(135deg, #F2F7E8, #D8EDB8); }
+  .product-badges {
+    position:absolute; top:12px; right:12px;
+    display:flex; flex-direction:column; gap:4px; align-items:flex-end;
+  }
+  .product-body { padding: 18px 20px; }
+  .product-category { font-size: 11px; letter-spacing:1.5px; text-transform:uppercase; color: var(--muted); margin-bottom:6px; }
+  .product-name { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom:4px; line-height:1.4; }
+  .product-meta { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .product-footer-row { display:flex; justify-content:space-between; align-items:center; }
+  .product-price { font-family:'Playfair Display',serif; font-size:20px; color:var(--accent); }
+  .add-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--ink); color: white; border: none;
+    font-size: 18px; cursor: pointer; display:flex; align-items:center; justify-content:center;
+    transition: all 0.2s;
+  }
+  .add-btn:hover { background: var(--accent); transform: scale(1.1); }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,22,18,0.5); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: white; border-radius: 16px; width: 100%; max-width: 480px;
+    box-shadow: 0 24px 64px rgba(26,22,18,0.2);
+    overflow: hidden; animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .modal-header {
+    padding: 24px 28px 20px; border-bottom: 1px solid var(--border);
+    display: flex; align-items:center; justify-content:space-between;
+  }
+  .modal-title { font-family:'Playfair Display',serif; font-size:20px; font-weight:500; }
+  .modal-close {
+    width:32px; height:32px; border-radius:50%; border: 1px solid var(--border);
+    background:transparent; cursor:pointer; font-size:16px; color:var(--muted);
+    display:flex; align-items:center; justify-content:center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background:var(--cream); }
+  .modal-body { padding: 28px; }
+  .modal-tabs { display:flex; gap:0; margin-bottom:24px; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .modal-tab {
+    flex:1; padding:10px; text-align:center; font-size:14px;
+    font-family:'Sarabun',sans-serif; border:none; background:transparent;
+    cursor:pointer; color:var(--muted); transition:all 0.2s;
+    border-right: 1px solid var(--border);
+  }
+  .modal-tab:last-child { border-right:none; }
+  .modal-tab.active { background:var(--ink); color:white; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { font-size:13px; color:var(--muted); margin-bottom:6px; display:block; letter-spacing:0.3px; }
+  .form-input {
+    width: 100%; padding: 11px 14px; border: 1px solid var(--border);
+    border-radius: 6px; font-size: 14px; font-family:'Sarabun',sans-serif;
+    background: var(--cream); color: var(--ink); outline:none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--ink); background: white; }
+  .form-row { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  .submit-btn {
+    width:100%; padding: 13px; border-radius: 6px;
+    background: var(--ink); color: white; border: none;
+    font-family:'Sarabun',sans-serif; font-size:15px; font-weight:500;
+    cursor: pointer; margin-top:8px; transition:all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .submit-btn:hover { background: var(--accent); }
+  .divider { display:flex; align-items:center; gap:12px; margin:16px 0; color:var(--muted); font-size:12px; }
+  .divider::before, .divider::after { content:''; flex:1; height:1px; background:var(--border); }
+  .social-login { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .social-btn {
+    padding: 10px; border-radius:6px; border: 1px solid var(--border);
+    background:transparent; font-family:'Sarabun',sans-serif; font-size:13px;
+    color:var(--ink-light); cursor:pointer; transition:all 0.2s;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .social-btn:hover { background:var(--cream); }
+
+  /* TOPUP MODAL */
+  .topup-methods { display: grid; grid-template-columns: repeat(2,1fr); gap:12px; margin-bottom:20px; }
+  .topup-method {
+    padding: 16px; border-radius: 10px; border: 2px solid var(--border);
+    cursor:pointer; transition:all 0.2s; background: white; text-align:center;
+  }
+  .topup-method:hover { border-color: var(--ink); }
+  .topup-method.selected { border-color: var(--accent); background: #FDEEE8; }
+  .topup-icon { font-size: 28px; margin-bottom:6px; }
+  .topup-label { font-size:13px; font-weight:500; color:var(--ink); }
+  .topup-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+  .qr-box {
+    background: var(--cream); border-radius:10px; padding:20px;
+    text-align:center; margin-bottom:16px;
+  }
+  .qr-placeholder {
+    width:140px; height:140px; margin:0 auto 12px;
+    background: white; border-radius:8px; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:64px;
+  }
+  .qr-amount { font-family:'Playfair Display',serif; font-size:24px; color:var(--accent); }
+  .qr-info { font-size:12px; color:var(--muted); margin-top:4px; }
+  .amount-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+  .amount-btn {
+    padding:10px 8px; border-radius:6px; border:1px solid var(--border);
+    background:transparent; font-family:'Sarabun',sans-serif;
+    font-size:14px; font-weight:500; color:var(--ink);
+    cursor:pointer; transition:all 0.2s; text-align:center;
+  }
+  .amount-btn:hover { border-color:var(--ink); }
+  .amount-btn.selected { background:var(--ink); color:white; border-color:var(--ink); }
+  .wallet-balance {
+    background: linear-gradient(135deg, #1A1612 0%, #3D3530 100%);
+    border-radius:10px; padding:20px 24px; color:white; margin-bottom:20px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .balance-label { font-size:12px; opacity:0.6; letter-spacing:0.5px; margin-bottom:6px; }
+  .balance-amount { font-family:'Playfair Display',serif; font-size:28px; }
+  .balance-topup {
+    padding:8px 16px; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3);
+    border-radius:6px; color:white; font-family:'Sarabun',sans-serif; font-size:13px;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .balance-topup:hover { background:rgba(255,255,255,0.25); }
+
+  /* ANGPAO */
+  .angpao-box {
+    background: linear-gradient(135deg, #D4282A, #B01E20);
+    border-radius:12px; padding:24px; text-align:center; margin-bottom:16px;
+    position:relative; overflow:hidden;
+  }
+  .angpao-box::before {
+    content:''; position:absolute; top:-20px; right:-20px;
+    width:100px; height:100px; border-radius:50%;
+    background: rgba(255,215,0,0.1);
+  }
+  .angpao-icon { font-size:48px; margin-bottom:10px; }
+  .angpao-title { font-family:'Playfair Display',serif; font-size:20px; color:white; margin-bottom:6px; }
+  .angpao-sub { font-size:13px; color:rgba(255,255,255,0.7); }
+  .angpao-input-wrap { display:flex; gap:10px; margin-top:16px; }
+  .angpao-input {
+    flex:1; padding:11px 14px; border-radius:6px; border:none;
+    background: rgba(255,255,255,0.15); color:white;
+    font-family:'Sarabun',sans-serif; font-size:14px; outline:none;
+    placeholder-color: rgba(255,255,255,0.5);
+  }
+  .angpao-input::placeholder { color:rgba(255,255,255,0.5); }
+  .angpao-btn {
+    padding:11px 20px; background:#C9A84C; color:white;
+    border:none; border-radius:6px; font-family:'Sarabun',sans-serif;
+    font-size:14px; font-weight:500; cursor:pointer; white-space:nowrap;
+    transition:all 0.2s;
+  }
+  .angpao-btn:hover { background:#B8942A; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--ink); }
+  .testimonials-section .section-tag { color: var(--gold); }
+  .testimonials-section .section-tag::before { background: var(--gold); }
+  .testimonials-section .section-title { color: white; }
+  .testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .testi-card {
+    background: rgba(255,255,255,0.05); border-radius:12px;
+    border: 1px solid rgba(255,255,255,0.1); padding:24px;
+    transition: all 0.3s;
+  }
+  .testi-card:hover { background: rgba(255,255,255,0.08); }
+  .testi-stars { color: var(--gold); font-size:14px; margin-bottom:12px; letter-spacing:2px; }
+  .testi-text { font-size:14px; color:rgba(255,255,255,0.7); line-height:1.8; margin-bottom:20px; }
+  .testi-author { display:flex; align-items:center; gap:12px; }
+  .testi-avatar {
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:500; flex-shrink:0;
+  }
+  .testi-name { font-size:14px; font-weight:500; color:white; }
+  .testi-role { font-size:12px; color:rgba(255,255,255,0.4); margin-top:1px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 48px 48px 32px;
+  }
+  .footer-grid { display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+  .footer-brand .nav-logo { font-size:24px; color:white; margin-bottom:14px; }
+  .footer-desc { font-size:14px; color:rgba(255,255,255,0.4); line-height:1.8; margin-bottom:20px; }
+  .footer-socials { display:flex; gap:10px; }
+  .social-icon {
+    width:34px; height:34px; border-radius:6px;
+    border:1px solid rgba(255,255,255,0.15); background:transparent;
+    color:rgba(255,255,255,0.5); display:flex; align-items:center; justify-content:center;
+    font-size:14px; cursor:pointer; transition:all 0.2s; text-decoration:none;
+  }
+  .social-icon:hover { background:rgba(255,255,255,0.1); color:white; }
+  .footer-heading { font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:16px; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-links a { font-size:14px; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; }
+  .footer-links a:hover { color:white; }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center; }
+  .footer-copy { font-size:13px; color:rgba(255,255,255,0.3); }
+  .payment-icons { display:flex; gap:8px; align-items:center; }
+  .pay-badge {
+    font-size:11px; padding:4px 10px; border-radius:4px;
+    background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.4);
+    border:1px solid rgba(255,255,255,0.1);
+  }
+
+  /* TOPUP PAGE */
+  #topup-section { background: var(--warm-white); }
+  .topup-hero {
+    background: linear-gradient(135deg, #1A1612 0%, #3D3530 100%);
+    border-radius: 20px; padding: 40px; margin-bottom: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    position:relative; overflow:hidden;
+  }
+  .topup-hero::after {
+    content:''; position:absolute; right:-40px; top:-40px;
+    width:200px; height:200px; border-radius:50%;
+    border: 40px solid rgba(255,255,255,0.04);
+  }
+  .topup-hero-text {}
+  .topup-hero-eyebrow { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:8px; }
+  .topup-hero-balance { font-family:'Playfair Display',serif; font-size:42px; color:white; }
+  .topup-hero-label { font-size:13px; color:rgba(255,255,255,0.5); margin-top:6px; }
+  .topup-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:20px; }
+  .topup-card {
+    background: white; border-radius: 14px; padding: 28px;
+    border: 1px solid var(--border); cursor:pointer; transition:all 0.2s;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .topup-card:hover { border-color: var(--ink); box-shadow: var(--shadow); transform:translateY(-2px); }
+  .topup-card-icon { font-size: 36px; }
+  .topup-card-name { font-size:18px; font-weight:500; color:var(--ink); }
+  .topup-card-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+  .topup-card-badge { align-self:flex-start; }
+
+  /* Notification toast */
+  .toast {
+    position:fixed; bottom:24px; right:24px; z-index:500;
+    background:var(--ink); color:white; padding:14px 20px; border-radius:8px;
+    font-size:14px; box-shadow:0 8px 32px rgba(26,22,18,0.2);
+    transform:translateY(100px); opacity:0; transition:all 0.3s;
+    max-width: 280px;
+  }
+  .toast.show { transform:translateY(0); opacity:1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span class="dot"></span>LearnCraft</div>
+  <div class="nav-links">
+    <a href="#products">สินค้า</a>
+    <a href="#topup-section">เติมเงิน</a>
+    <a href="#reviews">รีวิว</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="openModal('login')">เข้าสู่ระบบ</button>
+    <button class="btn-primary" onclick="openModal('register')">สมัครสมาชิก</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span>สื่อการสอน & Canva Templates</span></div>
+    <h1>สร้าง<em>การเรียนรู้</em><br>ที่น่าจดจำ</h1>
+    <p class="hero-desc">ดาวน์โหลดสื่อการสอนและ Template Canva คุณภาพสูง พร้อมใช้งานทันที ออกแบบโดยผู้เชี่ยวชาญด้านการศึกษาและดีไซน์</p>
+    <div class="hero-cta">
+      <button class="cta-main" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">เลือกซื้อสินค้า</button>
+      <a class="cta-link" href="#topup-section">เติมเงินเพื่อรับส่วนลด →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">ไฟล์พร้อมดาวน์โหลด</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">คะแนนรีวิว</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2,400+</div>
+        <div class="stat-label">ลูกค้าทั่วประเทศ</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="float-badge">✦ ขายดีที่สุดสัปดาห์นี้</div>
+    <div class="hero-card">
+      <div class="hero-card-label">Canva Template</div>
+      <div class="hero-card-row">
+        <div>
+          <div class="hero-card-title">ชุดใบงาน Pastel Collection</div>
+          <div class="hero-card-sub">20 templates · แก้ไขได้ทันที</div>
+        </div>
+        <span class="pill pill-purple">ใหม่</span>
+      </div>
+      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+        <div class="price-tag">฿199</div>
+        <button class="add-btn" onclick="showToast('เพิ่มลงตะกร้าแล้ว!')">+</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">สื่อการสอน</div>
+      <div class="hero-card-row">
+        <div>
+          <div class="hero-card-title">แบบฝึกหัดคณิตศาสตร์ ป.1–6</div>
+          <div class="hero-card-sub">PDF 96 หน้า · พร้อมเฉลย</div>
+        </div>
+        <span class="pill pill-teal">ขายดี</span>
+      </div>
+      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+        <div class="price-tag">฿349</div>
+        <button class="add-btn" onclick="showToast('เพิ่มลงตะกร้าแล้ว!')">+</button>
+      </div>
+    </div>
+    <div class="hero-card" style="background: linear-gradient(135deg, #1A1612, #3D3530);">
+      <div class="wallet-balance" style="margin:0; border-radius:8px;">
+        <div>
+          <div class="balance-label">ยอดเงินในกระเป๋า</div>
+          <div class="balance-amount">฿0.00</div>
+        </div>
+        <button class="balance-topup" onclick="openModal('topup')">+ เติมเงิน</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <div class="section-tag">คลังสินค้า</div>
+    <h2 class="section-title">เลือกสรรสิ่งที่ดีที่สุด</h2>
+    <p class="section-desc">อัปเดตสินค้าใหม่ทุกสัปดาห์ โดยนักออกแบบและนักการศึกษามืออาชีพ</p>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter(this)">ทั้งหมด</button>
+    <button class="filter-btn" onclick="setFilter(this)">สื่อการสอน</button>
+    <button class="filter-btn" onclick="setFilter(this)">Canva Templates</button>
+    <button class="filter-btn" onclick="setFilter(this)">Bundle Sets</button>
+    <button class="filter-btn" onclick="setFilter(this)">ฟรี</button>
+  </div>
+  <div class="products-grid">
+    <div class="product-card" onclick="showToast('กดปุ่ม + เพื่อเพิ่มลงตะกร้า')">
+      <div class="product-thumb thumb-1">📚<div class="product-badges"><span class="pill pill-purple">ใหม่</span></div></div>
+      <div class="product-body">
+        <div class="product-category">สื่อการสอน</div>
+        <div class="product-name">แบบฝึกหัดคณิตศาสตร์ ป.1–3</div>
+        <div class="product-meta">PDF · 48 หน้า · พร้อมเฉลย</div>
+        <div class="product-footer-row">
+          <div class="product-price">฿149</div>
+          <button class="add-btn" onclick="event.stopPropagation();showToast('เพิ่มลงตะกร้าแล้ว!')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb thumb-2">🎨<div class="product-badges"><span class="pill pill-teal">ขายดี</span></div></div>
+      <div class="product-body">
+        <div class="product-category">Canva Template</div>
+        <div class="product-name">ใบงาน Pastel Minimal Set</div>
+        <div class="product-meta">Canva · 20 แบบ · แก้ไขได้</div>
+        <div class="product-footer-row">
+          <div class="product-price">฿199</div>
+          <button class="add-btn" onclick="showToast('เพิ่มลงตะกร้าแล้ว!')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb thumb-3">📊<div class="product-badges"><span class="pill pill-gold">Bundle</span></div></div>
+      <div class="product-body">
+        <div class="product-category">Bundle Set</div>
+        <div class="product-name">Infographic Slide Pack Pro</div>
+        <div class="product-meta">Canva · 50 สไลด์ · 5 ธีม</div>
+        <div class="product-footer-row">
+          <div class="product-price">฿499</div>
+          <button class="add-btn" onclick="showToast('เพิ่มลงตะกร้าแล้ว!')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb thumb-4">✏️</div>
+      <div class="product-body">
+        <div class="product-category">สื่อการสอน</div>
+        <div class="product-name">แบบฝึกภาษาไทย ป.1–6</div>
+        <div class="product-meta">PDF · 72 หน้า · หลักสูตรใหม่</div>
+        <div class="product-footer-row">
+          <div class="product-price">฿249</div>
+          <button class="add-btn" onclick="showToast('เพิ่มลงตะกร้าแล้ว!')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb thumb-5">🗓️<div class="product-badges"><span class="pill pill-accent">ฟรี</span></div></div>
+      <div class="product-body">
+        <div class="product-category">Canva Template</div>
+        <div class="product-name">ตารางสอน Weekly Planner</div>
+        <div class="product-meta">Canva · 4 แบบ · ดาวน์โหลดฟรี</div>
+        <div class="product-footer-row">
+          <div class="product-price" style="color:var(--teal)">ฟรี</div>
+          <button class="add-btn" style="background:var(--teal)" onclick="showToast('ดาวน์โหลดฟรีแล้ว!')">↓</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb thumb-6">🌿</div>
+      <div class="product-body">
+        <div class="product-category">Bundle Set</div>
+        <div class="product-name">ชุดสื่อครบครัน All-in-One</div>
+        <div class="product-meta">PDF + Canva · 200+ ไฟล์</div>
+        <div class="product-footer-row">
+          <div class="product-price">฿990</div>
+          <button class="add-btn" onclick="showToast('เพิ่มลงตะกร้าแล้ว!')">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPUP SECTION -->
+<section id="topup-section">
+  <div class="section-header">
+    <div class="section-tag">กระเป๋าเงิน</div>
+    <h2 class="section-title">เติมเงิน รับส่วนลดทันที</h2>
+    <p class="section-desc">เติมเงินล่วงหน้าเพื่อรับโบนัสเพิ่มสูงสุด 15% และใช้งานได้ไม่มีวันหมดอายุ</p>
+  </div>
+
+  <div class="topup-hero">
+    <div class="topup-hero-text">
+      <div class="topup-hero-eyebrow">ยอดเงินปัจจุบัน</div>
+      <div class="topup-hero-balance">฿0.00</div>
+      <div class="topup-hero-label">สมัครสมาชิกเพื่อเริ่มใช้กระเป๋าเงิน</div>
+    </div>
+    <button class="btn-primary" style="padding:14px 32px;font-size:15px;" onclick="openModal('register')">สมัครสมาชิกฟรี</button>
+  </div>
+
+  <div class="topup-grid">
+    <div class="topup-card" onclick="openModal('topup'); setTopupMethod('phone')">
+      <div class="topup-card-icon">📱</div>
+      <div class="topup-card-name">เบอร์มือถือ (True/DTAC/AIS)</div>
+      <div class="topup-card-desc">เติมเงินผ่านระบบเครดิตมือถือ รองรับทุกเครือข่ายหลักในประเทศไทย</div>
+      <span class="pill pill-teal topup-card-badge">รวดเร็ว</span>
+    </div>
+    <div class="topup-card" onclick="openModal('topup'); setTopupMethod('wallet')">
+      <div class="topup-card-icon">💳</div>
+      <div class="topup-card-name">E-Wallet (TrueMoney / Rabbit)</div>
+      <div class="topup-card-desc">เชื่อมต่อ E-Wallet ยอดนิยม โอนเข้ากระเป๋าได้ทันทีไม่มีขั้นต่ำ</div>
+      <span class="pill pill-purple topup-card-badge">แนะนำ</span>
+    </div>
+    <div class="topup-card" onclick="openModal('topup'); setTopupMethod('qr')">
+      <div class="topup-card-icon">📷</div>
+      <div class="topup-card-name">QR Code / PromptPay</div>
+      <div class="topup-card-desc">สแกน QR ผ่านแอปธนาคารหรือ PromptPay ยืนยันอัตโนมัติภายใน 30 วินาที</div>
+      <span class="pill pill-gold topup-card-badge">ยอดนิยม</span>
+    </div>
+    <div class="topup-card" onclick="openModal('topup'); setTopupMethod('angpao')">
+      <div class="topup-card-icon">🧧</div>
+      <div class="topup-card-name">อั่งเปา / โค้ดส่วนลด</div>
+      <div class="topup-card-desc">กรอกโค้ดอั่งเปาจากกิจกรรมพิเศษ หรือโค้ดส่วนลดที่ได้รับเพื่อเติมเงินฟรี</div>
+      <span class="pill pill-accent topup-card-badge">กิจกรรม</span>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="testimonials-section" id="reviews">
+  <div class="section-header">
+    <div class="section-tag">รีวิวจากลูกค้า</div>
+    <h2 class="section-title" style="color:white;">เสียงจากครูและนักการศึกษา</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"ดีไซน์สวยมาก ใช้งานง่าย แก้ไขใน Canva ได้เลยโดยไม่ต้องมีพื้นฐาน ประหยัดเวลาเตรียมสื่อไปได้มาก"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#EEE9F6;color:#5B4B8A;">นว</div>
+        <div><div class="testi-name">ครูนวล วัฒนา</div><div class="testi-role">ครูประถม · กรุงเทพฯ</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"ซื้อ Bundle คุ้มมากเลย ได้ไฟล์เยอะ คุณภาพดี ลูกศิษย์ชอบมาก จะกลับมาซื้ออีกแน่นอน"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#E3F4F1;color:#2A7B6F;">อน</div>
+        <div><div class="testi-name">ครูอนุรักษ์ สมิทธิ์</div><div class="testi-role">ติวเตอร์ · เชียงใหม่</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"ระบบเติมเงินสะดวกมาก เติมผ่าน PromptPay ได้ทันที ซื้อสินค้าง่าย ดาวน์โหลดได้เลยไม่ต้องรอ"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#F7F0DC;color:#8a6a1c;">ปร</div>
+        <div><div class="testi-name">ครูประภา ชัยกุล</div><div class="testi-role">อาจารย์ · ขอนแก่น</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="color:white;margin-bottom:14px;"><span class="dot"></span>LearnCraft</div>
+      <p class="footer-desc">แพลตฟอร์มสื่อการสอนและ Canva Templates คุณภาพสูง สำหรับครูและนักการศึกษาไทย</p>
+      <div class="footer-socials">
+        <a class="social-icon" href="#">f</a>
+        <a class="social-icon" href="#">ig</a>
+        <a class="social-icon" href="#">line</a>
+        <a class="social-icon" href="#">yt</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">สินค้า</div>
+      <ul class="footer-links">
+        <li><a href="#">สื่อการสอน</a></li>
+        <li><a href="#">Canva Templates</a></li>
+        <li><a href="#">Bundle Sets</a></li>
+        <li><a href="#">สินค้าฟรี</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">บริการ</div>
+      <ul class="footer-links">
+        <li><a href="#">เติมเงิน</a></li>
+        <li><a href="#">อั่งเปา</a></li>
+        <li><a href="#">โปรแกรมสมาชิก</a></li>
+        <li><a href="#">Affiliate</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">ช่วยเหลือ</div>
+      <ul class="footer-links">
+        <li><a href="#">ติดต่อเรา</a></li>
+        <li><a href="#">คำถามที่พบบ่อย</a></li>
+        <li><a href="#">นโยบายคืนเงิน</a></li>
+        <li><a href="#">LINE OA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 LearnCraft · ทำด้วยใจสำหรับครูไทย</div>
+    <div class="payment-icons">
+      <span class="pay-badge">PromptPay</span>
+      <span class="pay-badge">TrueMoney</span>
+      <span class="pay-badge">QR Code</span>
+      <span class="pay-badge">E-Wallet</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL: LOGIN / REGISTER -->
+<div class="modal-overlay" id="modal-auth">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="auth-title">เข้าสู่ระบบ</div>
+      <button class="modal-close" onclick="closeModal('auth')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tab-login" onclick="switchAuthTab('login')">เข้าสู่ระบบ</button>
+        <button class="modal-tab" id="tab-register" onclick="switchAuthTab('register')">สมัครสมาชิก</button>
+      </div>
+      <div id="login-form">
+        <div class="form-group">
+          <label class="form-label">อีเมล หรือ เบอร์โทรศัพท์</label>
+          <input class="form-input" type="text" placeholder="example@email.com หรือ 08X-XXX-XXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">รหัสผ่าน</label>
+          <input class="form-input" type="password" placeholder="รหัสผ่าน">
+        </div>
+        <div style="text-align:right;margin-bottom:16px;">
+          <a href="#" style="font-size:13px;color:var(--muted);text-decoration:none;">ลืมรหัสผ่าน?</a>
+        </div>
+        <button class="submit-btn" onclick="showToast('เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับ 🎉');closeModal('auth')">เข้าสู่ระบบ</button>
+        <div class="divider">หรือเข้าสู่ระบบด้วย</div>
+        <div class="social-login">
+          <button class="social-btn" onclick="showToast('เชื่อมต่อ Google สำเร็จ!')">🔵 Google</button>
+          <button class="social-btn" onclick="showToast('เชื่อมต่อ LINE สำเร็จ!')">🟢 LINE</button>
+        </div>
+      </div>
+      <div id="register-form" style="display:none;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">ชื่อ</label>
+            <input class="form-input" type="text" placeholder="ชื่อจริง">
+          </div>
+          <div class="form-group">
+            <label class="form-label">นามสกุล</label>
+            <input class="form-input" type="text" placeholder="นามสกุล">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">อีเมล</label>
+          <input class="form-input" type="email" placeholder="example@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">เบอร์โทรศัพท์</label>
+          <input class="form-input" type="tel" placeholder="08X-XXX-XXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">รหัสผ่าน</label>
+          <input class="form-input" type="password" placeholder="อย่างน้อย 8 ตัวอักษร">
+        </div>
+        <button class="submit-btn" onclick="showToast('สมัครสมาชิกสำเร็จ! ยินดีต้อนรับสู่ LearnCraft 🎉');closeModal('auth')">สมัครสมาชิกฟรี</button>
+        <div class="divider">หรือสมัครด้วย</div>
+        <div class="social-login">
+          <button class="social-btn">🔵 Google</button>
+          <button class="social-btn">🟢 LINE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TOPUP -->
+<div class="modal-overlay" id="modal-topup">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-header">
+      <div class="modal-title">เติมเงินกระเป๋า LearnCraft</div>
+      <button class="modal-close" onclick="closeModal('topup')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tt-phone" onclick="setTopupTab('phone')">📱 มือถือ</button>
+        <button class="modal-tab" id="tt-wallet" onclick="setTopupTab('wallet')">💳 Wallet</button>
+        <button class="modal-tab" id="tt-qr" onclick="setTopupTab('qr')">📷 QR</button>
+        <button class="modal-tab" id="tt-angpao" onclick="setTopupTab('angpao')">🧧 อั่งเปา</button>
+      </div>
+
+      <!-- Phone -->
+      <div id="topup-phone">
+        <div class="form-group">
+          <label class="form-label">เลือกเครือข่าย</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
+            <button class="topup-method" onclick="selectNetwork(this)" style="padding:14px 10px;">
+              <div class="topup-icon">🔴</div><div class="topup-label" style="font-size:12px;">AIS</div>
+            </button>
+            <button class="topup-method" onclick="selectNetwork(this)" style="padding:14px 10px;">
+              <div class="topup-icon">🟡</div><div class="topup-label" style="font-size:12px;">DTAC</div>
+            </button>
+            <button class="topup-method" onclick="selectNetwork(this)" style="padding:14px 10px;">
+              <div class="topup-icon">🔵</div><div class="topup-label" style="font-size:12px;">True</div>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">เบอร์โทรศัพท์</label>
+          <input class="form-input" type="tel" placeholder="08X-XXX-XXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">จำนวนเงิน (บาท)</label>
+          <div class="amount-grid">
+            <button class="amount-btn" onclick="selectAmount(this)">฿50</button>
+            <button class="amount-btn" onclick="selectAmount(this)">฿100</button>
+            <button class="amount-btn selected" onclick="selectAmount(this)">฿200</button>
+            <button class="amount-btn" onclick="selectAmount(this)">฿300</button>
+            <button class="amount-btn" onclick="selectAmount(this)">฿500</button>
+            <button class="amount-btn" onclick="selectAmount(this)">฿1,000</button>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="showToast('ส่ง OTP ยืนยันไปที่เบอร์แล้ว!')">ยืนยันเติมเงิน</button>
+      </div>
+
+      <!-- Wallet -->
+      <div id="topup-wallet" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">เลือก E-Wallet</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+            <button class="topup-method" onclick="selectNetwork(this)">
+              <div class="topup-icon">💙</div><div class="topup-label">TrueMoney Wallet</div>
+            </button>
+            <button class="topup-method" onclick="selectNetwork(this)">
+              <div class="topup-icon">🐇</div><div class="topup-label">Rabbit LINE Pay</div>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">เบอร์ที่ผูกกับ Wallet</label>
+          <input class="form-input" type="tel" placeholder="08X-XXX-XXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">จำนวนเงิน (บาท)</label>
+          <div class="amount-grid">
+            <button class="amount-btn" onclick="selectAmount(this)">฿100</button>
+            <button class="amount-btn selected" onclick="selectAmount(this)">฿200</button>
+            <button class="amount-btn" onclick="selectAmount(this)">฿500</button>
+            <button class="amount-btn" onclick="selectAmount(this)">฿1,000</button>
+            <button class="amount-btn" onclick="selectAmount(this)">฿2,000</button>
+            <button class="amount-btn" onclick="selectAmount(this)">฿5,000</button>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="showToast('กำลังเชื่อมต่อ Wallet...')">เติมเงินผ่าน Wallet</button>
+      </div>
+
+      <!-- QR / PromptPay -->
+      <div id="topup-qr" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">เลือกจำนวนเงิน</label>
+          <div class="amount-grid" style="margin-bottom:20px;">
+            <button class="amount-btn" onclick="selectAmount(this);updateQR(this)">฿100</button>
+            <button class="amount-btn selected" onclick="selectAmount(this);updateQR(this)">฿200</button>
+            <button class="amount-btn" onclick="selectAmount(this);updateQR(this)">฿500</button>
+            <button class="amount-btn" onclick="selectAmount(this);updateQR(this)">฿1,000</button>
+            <button class="amount-btn" onclick="selectAmount(this);updateQR(this)">฿2,000</button>
+            <button class="amount-btn" onclick="selectAmount(this);updateQR(this)">฿5,000</button>
+          </div>
+        </div>
+        <div class="qr-box">
+          <div class="qr-placeholder">
+            <span style="font-size:56px;">▣</span>
+          </div>
+          <div class="qr-amount" id="qr-amount-display">฿200</div>
+          <div class="qr-info">สแกนผ่านแอปธนาคาร หรือ PromptPay<br>ยืนยันอัตโนมัติภายใน 30 วินาที</div>
+        </div>
+        <button class="submit-btn" onclick="showToast('รอการยืนยันจากธนาคาร...')">ฉันชำระแล้ว — ตรวจสอบ</button>
+      </div>
+
+      <!-- Angpao -->
+      <div id="topup-angpao" style="display:none;">
+        <div class="angpao-box">
+          <div class="angpao-icon">🧧</div>
+          <div class="angpao-title">อั่งเปา LearnCraft</div>
+          <div class="angpao-sub">กรอกโค้ดอั่งเปาที่ได้รับจากกิจกรรมพิเศษ<br>หรือจากการแชร์ให้เพื่อน</div>
+          <div class="angpao-input-wrap">
+            <input class="angpao-input" type="text" placeholder="เช่น LC-2026-XXXX">
+            <button class="angpao-btn" onclick="showToast('กำลังตรวจสอบโค้ด...')">ใช้โค้ด</button>
+          </div>
+        </div>
+        <div style="background:var(--cream);border-radius:10px;padding:16px;border:1px solid var(--border);">
+          <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:8px;">วิธีรับโค้ดอั่งเปา</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.8;">
+            ✦ ติดตาม LINE OA @LearnCraft<br>
+            ✦ แชร์โพสต์กิจกรรมบน Facebook<br>
+            ✦ แนะนำเพื่อนสมัครสมาชิก<br>
+            ✦ รีวิวสินค้าหลังซื้อ
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+function openModal(type) {
+  if(type==='login'||type==='register') {
+    document.getElementById('modal-auth').classList.add('active');
+    switchAuthTab(type);
+  } else if(type==='topup') {
+    document.getElementById('modal-topup').classList.add('active');
+  }
+}
+function closeModal(type) {
+  if(type==='auth') document.getElementById('modal-auth').classList.remove('active');
+  if(type==='topup') document.getElementById('modal-topup').classList.remove('active');
+}
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click', e=>{ if(e.target===o) o.classList.remove('active'); });
+});
+function switchAuthTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab==='login');
+  document.getElementById('tab-register').classList.toggle('active', tab==='register');
+  document.getElementById('login-form').style.display = tab==='login'?'block':'none';
+  document.getElementById('register-form').style.display = tab==='register'?'block':'none';
+  document.getElementById('auth-title').textContent = tab==='login'?'เข้าสู่ระบบ':'สมัครสมาชิก';
+}
+function setTopupTab(tab) {
+  ['phone','wallet','qr','angpao'].forEach(t=>{
+    document.getElementById('tt-'+t).classList.toggle('active', t===tab);
+    document.getElementById('topup-'+t).style.display = t===tab?'block':'none';
+  });
+}
+function setTopupMethod(tab) { setTopupTab(tab); }
+function selectNetwork(el) {
+  el.closest('.form-group,.modal-body').querySelectorAll('.topup-method').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function selectAmount(el) {
+  el.closest('.amount-grid').querySelectorAll('.amount-btn').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function updateQR(el) {
+  document.getElementById('qr-amount-display').textContent = el.textContent;
+}
+function setFilter(el) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+let toastTimer;
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>
